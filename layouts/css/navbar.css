@@ -17,8 +17,9 @@ body {
 }
 
 .navbar-brand img {
-  filter: brightness(0) saturate(100%) invert(67%) sepia(24%) saturate(344%)
-    hue-rotate(335deg) brightness(101%) contrast(92%);
+  /* filter: brightness(0) saturate(100%) invert(67%) sepia(24%) saturate(344%)
+    hue-rotate(335deg) brightness(101%) contrast(92%); */
+    
 }
 
 .navbar-left,
