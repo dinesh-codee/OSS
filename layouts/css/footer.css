@@ -1,0 +1,223 @@
+/* Base footer styles */
+.footer {
+  background-color: #111;
+  color: #bbb;
+  padding: 50px 0 20px;
+  font-size: 14px;
+}
+
+.footer h5 {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.footer a {
+  color: #bbb;
+  text-decoration: none;
+  transition: color 0.3s ease, text-decoration 0.3s ease;
+}
+
+/* Hover effect */
+.footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* Social icons */
+.footer .social-icons a {
+  font-size: 18px;
+  margin: 0 8px;
+  color: #bbb;
+  transition: color 0.3s ease;
+}
+.footer .social-icons a:hover {
+  color: #fff;
+}
+
+/* Footer bottom */
+.footer-bottom {
+  border-top: 1px solid #333;
+  margin-top: 30px;
+  padding-top: 15px;
+  text-align: center;
+  font-size: 13px;
+  color: #888;
+}
+
+/* Newsletter input + button inline */
+.newsletter input[type="email"] {
+  background: transparent;
+  border: 1px solid #bbb;
+  padding: 8px;
+  color: #fff;
+  flex: 1;
+  margin-right: 5px;
+}
+.newsletter input::placeholder {
+  color: #999;
+}
+.newsletter button {
+  background: #ddd;
+  border: none;
+  padding: 8px 12px;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+.newsletter button:hover {
+  background: #bbb;
+}
+
+/* Responsive styles */
+
+/* Mobile devices (max-width: 575px) */
+@media (max-width: 575px) {
+  .footer {
+    padding: 30px 0 15px;
+    font-size: 16px;
+  }
+
+  .footer h5 {
+    font-size: 18px;
+    margin-bottom: 15px;
+  }
+
+  .footer .row > div {
+    margin-bottom: 25px;
+  }
+
+  .footer .row > div:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Newsletter form - stack vertically */
+  .newsletter form {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .newsletter input[type="email"] {
+    margin-right: 0;
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .newsletter button {
+    padding: 12px;
+    font-size: 16px;
+    width: 100%;
+  }
+
+  /* Social icons - larger touch targets */
+  .footer .social-icons a {
+    font-size: 22px;
+    margin: 0 12px;
+    padding: 8px;
+  }
+
+  .footer-bottom {
+    font-size: 14px;
+    padding-top: 20px;
+    margin-top: 25px;
+  }
+
+  .footer-bottom img {
+    width: 80px;
+  }
+}
+
+/* Small devices (576px - 767px) */
+@media (min-width: 576px) and (max-width: 767px) {
+  .footer {
+    padding: 40px 0 18px;
+    font-size: 15px;
+  }
+
+  .footer h5 {
+    font-size: 17px;
+  }
+
+  .footer .row > div {
+    margin-bottom: 30px;
+  }
+
+  .newsletter input[type="email"] {
+    padding: 10px;
+    font-size: 15px;
+  }
+
+  .newsletter button {
+    padding: 10px 15px;
+    font-size: 15px;
+  }
+
+  .footer .social-icons a {
+    font-size: 20px;
+    margin: 0 10px;
+  }
+}
+
+/* Medium devices (768px - 991px) */
+@media (min-width: 768px) and (max-width: 991px) {
+  .footer {
+    padding: 45px 0 20px;
+  }
+
+  .footer h5 {
+    font-size: 16px;
+  }
+
+  .newsletter input[type="email"] {
+    padding: 9px;
+  }
+
+  .newsletter button {
+    padding: 9px 13px;
+  }
+}
+
+/* Large devices (992px and up) - keep original styles */
+@media (min-width: 992px) {
+  /* Original styles remain unchanged */
+}
+
+/* Extra small devices (max-width: 374px) - ultra small screens */
+@media (max-width: 374px) {
+  .footer {
+    padding: 25px 0 12px;
+    font-size: 15px;
+  }
+
+  .footer h5 {
+    font-size: 17px;
+  }
+
+  .footer .social-icons a {
+    font-size: 20px;
+    margin: 0 8px;
+  }
+
+  .newsletter input[type="email"],
+  .newsletter button {
+    font-size: 15px;
+    padding: 10px;
+  }
+}
+
+/* Print styles */
+@media print {
+  .footer {
+    background-color: #fff;
+    color: #000;
+    border-top: 1px solid #ccc;
+  }
+
+  .footer a {
+    color: #000;
+  }
+
+  .footer-bottom {
+    border-top: 1px solid #ccc;
+  }
+}

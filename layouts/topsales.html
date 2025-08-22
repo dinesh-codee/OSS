@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Responsive Shopping Site</title>
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Custom CSS -->
+    <!-- <link rel="stylesheet" href="css/shop.css" /> -->
+    <link rel="stylesheet" href="css/navbar.css" />
+    <link rel="stylesheet" href="css/footer.css" />
+    <style>
+        .top-sales-section {
+            padding: 40px 0;
+            background-color: #f8f9fa;
+        }
+
+        .category-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #343a40;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: #0056b3;
+        }
+
+        .sales-count {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .product-item {
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            background-color: #fff;
+            transition: transform 0.2s;
+        }
+
+        .product-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #212529;
+            margin-bottom: 5px;
+        }
+
+        .product-price {
+            font-size: 1rem;
+            color: #28a745;
+            font-weight: 500;
+        }
+
+        .add-to-cart {
+            display: block;
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+            background-color: #28a745;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: #218838;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .product-grid .col-lg-3 {
+                flex: 0 0 33.333333%;
+                max-width: 33.333333%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .product-grid .col-lg-3 {
+                flex: 0 0 50%;
+                max-width: 50%;
+            }
+
+            .filter-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .filter-btn {
+                width: 100%;
+                margin-bottom: 5px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .product-grid .col-lg-3 {
+                flex: 0 0 100%;
+                max-width: 100%;
+            }
+
+            .product-img {
+                height: 120px;
+            }
+
+            .filter-btn {
+                padding: 8px 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-fluid">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light">
+            <div class="container">
+                <div class="navbar-left">
+                    <select class="form-select me-2">
+                        <option>USD</option>
+                        <option>INR</option>
+                        <option>NRP</option>
+                    </select>
+                    <select class="form-select me-2">
+                        <option>English</option>
+                        <option>Nepali</option>
+                    </select>
+                    <a href="#" class="nav-link">My Account</a>
+                </div>
+                <a class="navbar-brand mx-auto" href="#">
+                    <img src="layouts/images/image.png" alt="Furniword" height="30" />
+                </a>
+                <div class="navbar-right">
+                    <a href="#" class="nav-link"><i class="fa-solid fa-magnifying-glass"></i></a>
+                    <a href="#" class="nav-link"><i id="favourite" class="fa-solid fa-heart"></i></a>
+                    <a href="#" class="nav-link"><i id="cart" class="fa-solid fa-cart-plus"></i></a>
+                </div>
+            </div>
+        </nav>
+
+        <nav class="navbar navbar-expand-lg navbar-light bg-light py-3">
+            <div class="container">
+                <div class="collapse navbar-collapse">
+                    <ul class="navbar-nav mx-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Home</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Shop</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Decoration</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Top sale</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Brands</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">Blog</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#">More</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Product Sections -->
+        <section class="top-sales-section">
+            <div class="container">
+                <h2 class="category-title">Top Sales</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" onclick="filterProducts('all')">All</button>
+                    <button class="filter-btn" onclick="filterProducts('shoes')">Shoes</button>
+                    <button class="filter-btn" onclick="filterProducts('bags')">Bags</button>
+                    <button class="filter-btn" onclick="filterProducts('decorations')">Decorations</button>
+                </div>
+                <div class="sales-count" id="salesCount">Showing: 16 items</div>
+                <div class="row product-grid" id="productGrid">
+                    <div class="col-lg-3 col-md-6 col-sm-12 product-item" data-category="shoes" data-price="199.99">
+                        <img src="https://source.unsplash.com/random/300x200/?sneakers" class="product-img"
+                            alt="Premium Sneakers">
+                        <h5 class="product-title">Premium Leather Sneakers</h5>
+                        <p class="product-price">$199.99</p>
+                        <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12 product-item" data-category="shoes" data-price="149.50">
+                        <img src="https://source.unsplash.com/random/300x200/?boots" class="product-img"
+                            alt="Leather Boots">
+                        <h5 class="product-title">Stylish Leather Boots</h5>
+                        <p class="product-price">$149.50</p>
+                        <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12 product-item" data-category="shoes" data-price="179.75">
+                        <img src="https://source.unsplash.com/random/300x200/?running-shoes" class="product-img"
+                            alt="Running Shoes">
+                        <h5 class="product-title">Lightweight Running Shoes</h5>
+                        <p class="product-price">$179.75</p>
+                        <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12 product-item" data-category="shoes" data-price="139.99">
+                        <img src="https://source.unsplash.com/random/300x200/?casual-shoes" class="product-img"
+                            alt="Casual Shoes">
+                        <h5 class="product-title">Classic Casual Shoes</h5>
+                        <p class="product-price">$139.99</p>
+                        <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12 product-item" data-category="shoes" data-price="189.50">
+                        <img src="https://source.unsplash.com/random/300x200/?sandals" class="product-img"
+                            alt="Summer Sandals">
+                        <h5 class="product-title">Elegant Summer Sandals</h5>
+                        <p class="product-price">$189.50</p>
+                        <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12 product-item" data-category="bags" data-price="129.99">
+                        <img src="https://source.unsplash.com/random/300x200/?backpack" class="product-img"
+                            alt="Travel Backpack">
+                        <h5 class="product-title">Durable Travel Backpack</h5>
+                        <p class="product-price">$129.99</p>
+                        <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12 product-item" data-category="bags" data-price="89.50">
+                        <img src="https://source.unsplash.com/random/300x200/?totebag" class="product-img"
+                            alt="Canvas Tote Bag">
+                        <h5 class="product-title">Eco-Friendly Canvas Tote</h5>
+                        <p class="product-price">$89.50</p>
+                        <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12 product-item" data-category="bags" data-price="199.00">
+                        <img src="https://source.unsplash.com/random/300x200/?leather-bag" class="product-img"
+                            alt="Leather Handbag">
+                        <h5 class="product-title">Luxury Leather Handbag</h5>
+                        <p class="product-price">$199.00</p>
+                        <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12 product-item" data-category="bags" data-price="159.25">
+                        <img src="https://source.unsplash.com/random/300x200/?messenger-bag" class="product-img"
+                            alt="Messenger Bag">
+                        <h5 class="product-title">Sleek Messenger Bag</h5>
+                        <p class="product-price">$159.25</p>
+                        <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12 product-item" data-category="bags" data-price="109.75">
+                        <img src="https://source.unsplash.com/random/300x200/?duffel-bag" class="product-img"
+                            alt="Duffel Bag">
+                        <h5 class="product-title">Spacious Duffel Bag</h5>
+                        <p class="product-price">$109.75</p>
+                        <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12 product-item" data-category="decorations"
+                        data-price="299.00">
+                        <img src="https://source.unsplash.com/random/300x200/?vase" class="product-img"
+                            alt="Ceramic Vase">
+                        <h5 class="product-title">Handcrafted Ceramic Vase</h5>
+                        <p class="product-price">$299.00</p>
+                        <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12 product-item" data-category="decorations"
+                        data-price="179.99">
+                        <img src="https://source.unsplash.com/random/300x200/?wallart" class="product-img"
+                            alt="Modern Wall Art">
+                        <h5 class="product-title">Abstract Modern Wall Art</h5>
+                        <p class="product-price">$179.99</p>
+                        <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12 product-item" data-category="decorations"
+                        data-price="249.50">
+                        <img src="https://source.unsplash.com/random/300x200/?rug" class="product-img"
+                            alt="Decorative Rug">
+                        <h5 class="product-title">Elegant Decorative Rug</h5>
+                        <p class="product-price">$249.50</p>
+                        <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12 product-item" data-category="decorations"
+                        data-price="129.75">
+                        <img src="https://source.unsplash.com/random/300x200/?candle" class="product-img"
+                            alt="Scented Candle">
+                        <h5 class="product-title">Luxurious Scented Candle</h5>
+                        <p class="product-price">$129.75</p>
+                        <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12 product-item" data-category="decorations"
+                        data-price="219.00">
+                        <img src="https://source.unsplash.com/random/300x200/?sculpture" class="product-img"
+                            alt="Marble Sculpture">
+                        <h5 class="product-title">Exquisite Marble Sculpture</h5>
+                        <p class="product-price">$219.00</p>
+                        <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12 product-item" data-category="decorations"
+                        data-price="149.99">
+                        <img src="https://source.unsplash.com/random/300x200/?planter" class="product-img"
+                            alt="Ceramic Planter">
+                        <h5 class="product-title">Stylish Ceramic Planter</h5>
+                        <p class="product-price">$149.99</p>
+                        <button class="add-to-cart" onclick="addToCart()">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer px-5">
+        <div class="container">
+            <div class="row">
+                <!-- Column 1 -->
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <h5>BUY</h5>
+                    <ul class="list-unstyled">
+                        <li>
+                            <a href="layouts/footer/womenfashion.html">Women's fashion</a>
+                        </li>
+                        <li>
+                            <a href="layouts/footer/menfashion.html">Men's fashion</a>
+                        </li>
+                        <li><a href="layouts/footer/child.html">Child</a></li>
+                        <li><a href="./index.html">Home</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 2 -->
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <h5>COMPANY INFORMATION</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Your career at Minimart</a></li>
+                        <li><a href="#">About Minimart</a></li>
+                        <li><a href="#">Sustainable Development</a></li>
+                        <li><a href="#">Presse</a></li>
+                        <li><a href="#">Investor relations</a></li>
+                        <li><a href="#">Corporate governance</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3 -->
+                <div class="col-md-3 col-sm-6 mb-4">
+                    <h5>About</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Service Clients</a></li>
+                        <li><a href="#">Address </a></li>
+                        <li><a href="#">Magasins</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4 (Newsletter) -->
+                <div class="col-md-3 col-sm-6 mb-4 newsletter">
+                    <h5>SUBSCRIPTION TO NEWS LETTER</h5>
+                    <p>
+                        SIGN UP FOR OUR NEWSLETTER AND RECEIVE 10% OFF YOUR FIRST ORDER!
+                    </p>
+                    <form class="d-flex">
+                        <input type="email" placeholder="Enter email" required />
+                        <button type="submit">Sign up</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Social Media -->
+            <div class="text-center mt-4 social-icons">
+                <a href="#"><i class="fab fa-facebook-f"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-google-plus-g"></i></a>
+                <a href="#"><i class="fab fa-pinterest-p"></i></a>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom mt-4">
+                <p>
+                    Welcome to the H&M online store - the best place to shop online.
+                    The content of this site is copyrighted and is the property of H&M
+                    Hennes & Mauritz AB.
+                </p>
+                <img src="layouts/images/logo.png" alt="H&M" width="60" />
+            </div>
+        </div>
+    </footer>
+    </div>
+
+    <!-- Bootstrap JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+    <script>
+        let activeFilter = 'all';
+
+        function filterProducts(category) {
+            const products = document.querySelectorAll('.product-item');
+            const buttons = document.querySelectorAll('.filter-btn');
+            activeFilter = category;
+
+            buttons.forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.filter-btn[onclick="filterProducts('${category}')"]`).classList.add('active');
+
+            products.forEach(product => {
+                const productCategory = product.getAttribute('data-category');
+                product.style.display = (category === 'all' || productCategory === category) ? 'block' : 'none';
+            });
+
+            updateSalesCount();
+        }
+
+        function updateSalesCount() {
+            const visibleProducts = document.querySelectorAll('.product-item[style="display: block;"]').length;
+            document.getElementById('salesCount').textContent = `Showing: ${visibleProducts} items`;
+        }
+
+        function addToCart() {
+            alert('Product added to cart!');
+        }
+
+        // Initialize with all products visible
+        window.onload = function () {
+            filterProducts('all');
+        };
+    </script>
+</body>
+
+</html>

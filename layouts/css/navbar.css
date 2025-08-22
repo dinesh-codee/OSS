@@ -1,0 +1,80 @@
+/* Custom Colors */
+:root {
+  --primary-color: #29c758; /* Goldish accent */
+  --text-color: #333;
+  --bg-color: #f9f9f9;
+  --icon-color: #f72525;
+}
+
+/* Font Family */
+body {
+  font-family: "Open Sans", sans-serif;
+}
+
+/* Navbar Styling */
+.navbar {
+  border-bottom: 1px solid #ddd;
+}
+
+.navbar-brand img {
+  filter: brightness(0) saturate(100%) invert(67%) sepia(24%) saturate(344%)
+    hue-rotate(335deg) brightness(101%) contrast(92%);
+}
+
+.navbar-left,
+.navbar-right {
+  display: flex;
+  align-items: center;
+}
+
+.navbar-left .nav-link,
+.navbar-right .nav-link {
+  color: var(--text-color);
+  margin-left: 10px;
+}
+
+.navbar-left .form-select {
+  width: auto;
+  margin-right: 10px;
+}
+
+.navbar-right .nav-link i {
+  font-size: 1.5rem;
+  margin-left: 10px;
+}
+
+.navbar-nav .nav-link {
+  color: var(--text-color);
+  margin-right: 15px;
+}
+
+.navbar-nav .nav-link:hover {
+  color: var(--primary-color);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .navbar-left,
+  .navbar-right {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .navbar-left .form-select,
+  .navbar-right .nav-link {
+    margin-bottom: 10px;
+  }
+  .navbar-nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .navbar-nav .nav-link {
+    margin-right: 0;
+    margin-bottom: 10px;
+  }
+}
+
+.navbar-right .nav-link{
+  color: var(--icon-color);
+  font-size: 10px;
+  margin-left: 10px;
+}
